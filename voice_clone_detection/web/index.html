@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Clone Detector - test page</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.4rem; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  button { padding: .5rem 1rem; font-size: 1rem; cursor: pointer; margin-right: .5rem; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  #verdict { font-size: 1.6rem; font-weight: bold; margin: .5rem 0; }
+  .real { color: #1a7f37; } .fake { color: #c62828; }
+  table { border-collapse: collapse; margin-top: .5rem; }
+  td, th { border: 1px solid #ddd; padding: .3rem .7rem; text-align: left; }
+  #status { color: #555; min-height: 1.4rem; }
+  .err { color: #c62828; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<h1>Voice Clone Detector - test page</h1>
+
+<div class="card">
+  <h3>1. Record your voice</h3>
+  <button id="recBtn">Start recording</button>
+  <button id="stopBtn" disabled>Stop and analyse</button>
+  <span id="timer"></span>
+  <audio id="player" controls style="display:none; margin-top:.5rem; width:100%"></audio>
+  <p><small>Speak naturally for 4-10 seconds. The microphone works on http://127.0.0.1 or http://localhost.</small></p>
+</div>
+
+<div class="card">
+  <h3>2. Or upload a file</h3>
+  <input type="file" id="fileInput" accept=".wav,.flac,.mp3,.ogg,.m4a">
+  <button id="uploadBtn">Analyse file</button>
+</div>
+
+<div class="card">
+  <label>Decision threshold on P(fake):
+    <input type="number" id="threshold" value="0.5" min="0" max="1" step="0.05" style="width:5rem"></label>
+  <small>(lower = stricter, catches more fakes)</small>
+</div>
+
+<div id="status"></div>
+<div class="card" id="result" style="display:none">
+  <div id="verdict"></div>
+  <div id="confidence"></div>
+  <table id="scores"></table>
+  <p id="agree"></p>
+  <ul id="notes"></ul>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let recorder = null, stream = null, chunks = [], tick = null, startTime = 0;
+
+function setStatus(msg, isErr) {
+  const s = $("status");
+  s.textContent = msg;
+  s.className = isErr ? "err" : "";
+}
+
+function encodeWav(samples, sampleRate) {
+  const buffer = new ArrayBuffer(44 + samples.length * 2);
+  const v = new DataView(buffer);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); w(8, "WAVE");
+  w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, "data"); v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) {
+    const x = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7FFF, true);
+  }
+  return new Blob([buffer], { type: "audio/wav" });
+}
+
+async function blobToWav(blob) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
+  await ctx.close();
+  const mono = new Float32Array(audio.length);
+  for (let c = 0; c < audio.numberOfChannels; c++) {
+    const data = audio.getChannelData(c);
+    for (let i = 0; i < audio.length; i++) mono[i] += data[i] / audio.numberOfChannels;
+  }
+  return encodeWav(mono, audio.sampleRate);
+}
+
+async function analyse(blob, filename) {
+  $("result").style.display = "none";
+  setStatus("Analysing...");
+  const form = new FormData();
+  form.append("file", blob, filename);
+  const thr = parseFloat($("threshold").value);
+  try {
+    const resp = await fetch("/predict?threshold=" + (isNaN(thr) ? 0.5 : thr), { method: "POST", body: form });
+    const data = await resp.json();
+    if (!resp.ok) { setStatus("Error: " + (data.detail || resp.status), true); return; }
+    showResult(data);
+    setStatus("");
+  } catch (e) {
+    setStatus("Request failed: " + e.message, true);
+  }
+}
+
+function showResult(d) {
+  const isFake = d.verdict === "FAKE";
+  const verdict = $("verdict");
+  verdict.textContent = isFake ? "FAKE (cloned / synthetic voice)" : "REAL (human voice)";
+  verdict.className = isFake ? "fake" : "real";
+  $("confidence").textContent = "Confidence: " + (d.confidence * 100).toFixed(1) + "%   |   analysed " +
+    d.duration_sec.toFixed(1) + " s of audio";
+  const t = $("scores");
+  t.textContent = "";
+  const head = t.insertRow();
+  ["Model", "P(fake)"].forEach(h => { const th = document.createElement("th"); th.textContent = h; head.appendChild(th); });
+  [["ensemble (SVM + CNN)", d.scores.ensemble], ["svm", d.scores.svm], ["cnn", d.scores.cnn],
+   ["random forest", d.scores.random_forest]].forEach(([n, s]) => {
+    const r = t.insertRow(); r.insertCell().textContent = n; r.insertCell().textContent = s.toFixed(3);
+  });
+  $("agree").textContent = d.models_agree ? "SVM and CNN agree." : "SVM and CNN DISAGREE - treat this result as uncertain.";
+  const ul = $("notes"); ul.textContent = "";
+  d.notes.forEach(n => { const li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
+  $("result").style.display = "block";
+}
+
+$("recBtn").onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    });
+  } catch (e) { setStatus("Microphone access failed: " + e.message, true); return; }
+  chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  recorder.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    clearInterval(tick);
+    $("timer").textContent = "";
+    try {
+      const wav = await blobToWav(new Blob(chunks, { type: recorder.mimeType }));
+      const p = $("player"); p.src = URL.createObjectURL(wav); p.style.display = "block";
+      await analyse(wav, "recording.wav");
+    } catch (e) { setStatus("Could not process the recording: " + e.message, true); }
+  };
+  recorder.start();
+  startTime = Date.now();
+  tick = setInterval(() => { $("timer").textContent = ((Date.now() - startTime) / 1000).toFixed(0) + " s"; }, 250);
+  $("recBtn").disabled = true; $("stopBtn").disabled = false;
+  setStatus("Recording...");
+};
+
+$("stopBtn").onclick = () => {
+  recorder.stop();
+  $("recBtn").disabled = false; $("stopBtn").disabled = true;
+};
+
+$("uploadBtn").onclick = () => {
+  const f = $("fileInput").files[0];
+  if (!f) { setStatus("Choose a file first.", true); return; }
+  analyse(f, f.name);
+};
+</script>
+</body>
+</html>

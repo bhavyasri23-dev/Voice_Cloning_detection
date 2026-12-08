@@ -1,0 +1,5 @@
+2026-12-07 22:52:41,676 | INFO | Scanned 200 files ({'real': 100, 'fake': 100})
+2026-12-07 22:52:41,779 | INFO | Split CSVs saved to E:\voice_cloning_detection\voice_clone_detection\data\metadata
+2026-12-07 22:52:42,561 | INFO | train: 140 saved, 0 failed
+2026-12-07 22:52:42,629 | INFO | val: 30 saved, 0 failed
+2026-12-07 22:52:42,698 | INFO | test: 30 saved, 0 failed

@@ -4,3 +4,9 @@
 2026-12-08 11:57:34,486 | INFO | Training svm_rbf (5-fold CV grid search on train only)...
 2026-12-08 11:57:34,782 | INFO | svm_rbf: CV AUC=0.9796 | val acc=0.8667 | test acc=0.9667
 2026-12-08 11:57:34,972 | INFO | Metrics saved to E:\voice_cloning_detection\voice_clone_detection\results\baseline_metrics.json
+2026-12-08 12:08:28,287 | INFO | Loaded train=(140, 184) val=(30, 184) test=(30, 184)
+2026-12-08 12:08:28,287 | INFO | Training random_forest (5-fold CV grid search on train only)...
+2026-12-08 12:08:34,722 | INFO | random_forest: CV AUC=0.9270 | val acc=0.8667 | test acc=0.8000
+2026-12-08 12:08:34,722 | INFO | Training svm_rbf (5-fold CV grid search on train only)...
+2026-12-08 12:08:34,965 | INFO | svm_rbf: CV AUC=0.9796 | val acc=0.8667 | test acc=0.9667
+2026-12-08 12:08:35,155 | INFO | Metrics saved to E:\voice_cloning_detection\voice_clone_detection\results\baseline_metrics.json

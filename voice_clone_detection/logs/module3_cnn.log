@@ -1,0 +1,63 @@
+2026-12-08 12:27:17,564 | INFO | Stored log-mels (140, 128, 401) -> NOT standardized, applying feature_stats.npz
+2026-12-08 12:27:17,761 | INFO | Device: cpu | trainable parameters: 97521
+2026-12-08 12:27:22,983 | INFO | epoch   1/60 | train loss 0.6929 acc 0.557 | val loss 0.7186 acc 0.500 | lr 1.0e-03  <- best
+2026-12-08 12:27:25,919 | INFO | epoch   2/60 | train loss 0.6409 acc 0.629 | val loss 0.8602 acc 0.500 | lr 1.0e-03
+2026-12-08 12:27:28,904 | INFO | epoch   3/60 | train loss 0.5487 acc 0.736 | val loss 0.7620 acc 0.467 | lr 1.0e-03
+2026-12-08 12:27:31,771 | INFO | epoch   4/60 | train loss 0.5622 acc 0.707 | val loss 0.8727 acc 0.533 | lr 1.0e-03
+2026-12-08 12:27:34,663 | INFO | epoch   5/60 | train loss 0.5505 acc 0.729 | val loss 1.6164 acc 0.500 | lr 1.0e-03
+2026-12-08 12:27:37,601 | INFO | epoch   6/60 | train loss 0.5752 acc 0.721 | val loss 0.8516 acc 0.567 | lr 5.0e-04
+2026-12-08 12:27:40,551 | INFO | epoch   7/60 | train loss 0.5562 acc 0.757 | val loss 0.8101 acc 0.600 | lr 5.0e-04
+2026-12-08 12:27:43,532 | INFO | epoch   8/60 | train loss 0.5002 acc 0.764 | val loss 0.7442 acc 0.633 | lr 5.0e-04
+2026-12-08 12:27:46,408 | INFO | epoch   9/60 | train loss 0.4777 acc 0.821 | val loss 0.7407 acc 0.767 | lr 5.0e-04
+2026-12-08 12:27:49,360 | INFO | epoch  10/60 | train loss 0.4921 acc 0.779 | val loss 0.6826 acc 0.633 | lr 5.0e-04  <- best
+2026-12-08 12:27:52,393 | INFO | epoch  11/60 | train loss 0.4616 acc 0.807 | val loss 0.7535 acc 0.500 | lr 5.0e-04
+2026-12-08 12:27:55,385 | INFO | epoch  12/60 | train loss 0.4579 acc 0.764 | val loss 0.6132 acc 0.667 | lr 5.0e-04  <- best
+2026-12-08 12:27:58,391 | INFO | epoch  13/60 | train loss 0.3953 acc 0.829 | val loss 0.7943 acc 0.633 | lr 5.0e-04
+2026-12-08 12:28:01,129 | INFO | epoch  14/60 | train loss 0.4168 acc 0.814 | val loss 0.6517 acc 0.733 | lr 5.0e-04
+2026-12-08 12:28:03,828 | INFO | epoch  15/60 | train loss 0.3887 acc 0.821 | val loss 0.6147 acc 0.600 | lr 5.0e-04
+2026-12-08 12:28:06,549 | INFO | epoch  16/60 | train loss 0.3620 acc 0.850 | val loss 0.5088 acc 0.667 | lr 5.0e-04  <- best
+2026-12-08 12:28:09,543 | INFO | epoch  17/60 | train loss 0.3479 acc 0.857 | val loss 0.5524 acc 0.700 | lr 5.0e-04
+2026-12-08 12:28:12,358 | INFO | epoch  18/60 | train loss 0.3336 acc 0.864 | val loss 0.9152 acc 0.500 | lr 5.0e-04
+2026-12-08 12:28:15,201 | INFO | epoch  19/60 | train loss 0.2797 acc 0.936 | val loss 0.4524 acc 0.867 | lr 5.0e-04  <- best
+2026-12-08 12:28:18,257 | INFO | epoch  20/60 | train loss 0.3052 acc 0.900 | val loss 0.9242 acc 0.633 | lr 5.0e-04
+2026-12-08 12:28:21,199 | INFO | epoch  21/60 | train loss 0.3152 acc 0.886 | val loss 1.2486 acc 0.500 | lr 5.0e-04
+2026-12-08 12:28:24,096 | INFO | epoch  22/60 | train loss 0.2483 acc 0.943 | val loss 0.5367 acc 0.767 | lr 5.0e-04
+2026-12-08 12:28:26,998 | INFO | epoch  23/60 | train loss 0.2873 acc 0.914 | val loss 0.5930 acc 0.733 | lr 5.0e-04
+2026-12-08 12:28:29,900 | INFO | epoch  24/60 | train loss 0.2416 acc 0.921 | val loss 0.5719 acc 0.733 | lr 2.5e-04
+2026-12-08 12:28:32,747 | INFO | epoch  25/60 | train loss 0.2805 acc 0.886 | val loss 0.3884 acc 0.767 | lr 2.5e-04  <- best
+2026-12-08 12:28:35,831 | INFO | epoch  26/60 | train loss 0.2442 acc 0.929 | val loss 0.6337 acc 0.700 | lr 2.5e-04
+2026-12-08 12:28:38,815 | INFO | epoch  27/60 | train loss 0.2327 acc 0.921 | val loss 0.4128 acc 0.867 | lr 2.5e-04
+2026-12-08 12:28:41,648 | INFO | epoch  28/60 | train loss 0.2628 acc 0.921 | val loss 0.7569 acc 0.600 | lr 2.5e-04
+2026-12-08 12:28:44,609 | INFO | epoch  29/60 | train loss 0.2208 acc 0.950 | val loss 0.3655 acc 0.767 | lr 2.5e-04  <- best
+2026-12-08 12:28:47,590 | INFO | epoch  30/60 | train loss 0.2608 acc 0.900 | val loss 0.4495 acc 0.733 | lr 2.5e-04
+2026-12-08 12:28:50,474 | INFO | epoch  31/60 | train loss 0.2544 acc 0.921 | val loss 0.3819 acc 0.767 | lr 2.5e-04
+2026-12-08 12:28:53,124 | INFO | epoch  32/60 | train loss 0.2065 acc 0.964 | val loss 0.3816 acc 0.800 | lr 2.5e-04
+2026-12-08 12:28:56,306 | INFO | epoch  33/60 | train loss 0.2213 acc 0.943 | val loss 0.7983 acc 0.667 | lr 2.5e-04
+2026-12-08 12:28:59,432 | INFO | epoch  34/60 | train loss 0.2321 acc 0.929 | val loss 0.6776 acc 0.600 | lr 1.3e-04
+2026-12-08 12:29:02,659 | INFO | epoch  35/60 | train loss 0.2003 acc 0.943 | val loss 0.3581 acc 0.800 | lr 1.3e-04  <- best
+2026-12-08 12:29:05,811 | INFO | epoch  36/60 | train loss 0.2488 acc 0.929 | val loss 0.4943 acc 0.733 | lr 1.3e-04
+2026-12-08 12:29:08,784 | INFO | epoch  37/60 | train loss 0.2378 acc 0.936 | val loss 0.3460 acc 0.867 | lr 1.3e-04  <- best
+2026-12-08 12:29:12,316 | INFO | epoch  38/60 | train loss 0.2251 acc 0.929 | val loss 0.3947 acc 0.733 | lr 1.3e-04
+2026-12-08 12:29:15,391 | INFO | epoch  39/60 | train loss 0.1902 acc 0.971 | val loss 0.3479 acc 0.800 | lr 1.3e-04
+2026-12-08 12:29:18,275 | INFO | epoch  40/60 | train loss 0.1948 acc 0.964 | val loss 0.3885 acc 0.833 | lr 1.3e-04
+2026-12-08 12:29:21,602 | INFO | epoch  41/60 | train loss 0.2430 acc 0.900 | val loss 0.5234 acc 0.733 | lr 1.3e-04
+2026-12-08 12:29:24,647 | INFO | epoch  42/60 | train loss 0.2311 acc 0.936 | val loss 0.3713 acc 0.833 | lr 6.3e-05
+2026-12-08 12:29:27,373 | INFO | epoch  43/60 | train loss 0.1925 acc 0.971 | val loss 0.3490 acc 0.833 | lr 6.3e-05
+2026-12-08 12:29:30,163 | INFO | epoch  44/60 | train loss 0.2221 acc 0.936 | val loss 0.4003 acc 0.767 | lr 6.3e-05
+2026-12-08 12:29:33,288 | INFO | epoch  45/60 | train loss 0.1990 acc 0.936 | val loss 0.3797 acc 0.767 | lr 6.3e-05
+2026-12-08 12:29:36,194 | INFO | epoch  46/60 | train loss 0.2335 acc 0.921 | val loss 0.3598 acc 0.800 | lr 6.3e-05
+2026-12-08 12:29:39,170 | INFO | epoch  47/60 | train loss 0.2087 acc 0.936 | val loss 0.3426 acc 0.767 | lr 6.3e-05  <- best
+2026-12-08 12:29:41,955 | INFO | epoch  48/60 | train loss 0.1912 acc 0.950 | val loss 0.3614 acc 0.867 | lr 6.3e-05
+2026-12-08 12:29:44,755 | INFO | epoch  49/60 | train loss 0.2362 acc 0.936 | val loss 0.3608 acc 0.800 | lr 6.3e-05
+2026-12-08 12:29:47,907 | INFO | epoch  50/60 | train loss 0.2288 acc 0.929 | val loss 0.3445 acc 0.800 | lr 6.3e-05
+2026-12-08 12:29:50,841 | INFO | epoch  51/60 | train loss 0.2329 acc 0.950 | val loss 0.3261 acc 0.833 | lr 6.3e-05  <- best
+2026-12-08 12:29:53,993 | INFO | epoch  52/60 | train loss 0.2739 acc 0.929 | val loss 0.3440 acc 0.800 | lr 6.3e-05
+2026-12-08 12:29:56,922 | INFO | epoch  53/60 | train loss 0.1909 acc 0.936 | val loss 0.3575 acc 0.767 | lr 6.3e-05
+2026-12-08 12:29:59,844 | INFO | epoch  54/60 | train loss 0.1686 acc 0.971 | val loss 0.3616 acc 0.767 | lr 6.3e-05
+2026-12-08 12:30:02,723 | INFO | epoch  55/60 | train loss 0.2245 acc 0.929 | val loss 0.3919 acc 0.833 | lr 6.3e-05
+2026-12-08 12:30:05,639 | INFO | epoch  56/60 | train loss 0.1711 acc 0.971 | val loss 0.3416 acc 0.833 | lr 3.1e-05
+2026-12-08 12:30:08,549 | INFO | epoch  57/60 | train loss 0.2047 acc 0.979 | val loss 0.3274 acc 0.800 | lr 3.1e-05
+2026-12-08 12:30:11,126 | INFO | epoch  58/60 | train loss 0.2083 acc 0.943 | val loss 0.3537 acc 0.767 | lr 3.1e-05
+2026-12-08 12:30:13,911 | INFO | epoch  59/60 | train loss 0.1559 acc 0.979 | val loss 0.3350 acc 0.800 | lr 3.1e-05
+2026-12-08 12:30:16,813 | INFO | epoch  60/60 | train loss 0.2055 acc 0.936 | val loss 0.3288 acc 0.833 | lr 3.1e-05
+2026-12-08 12:30:16,828 | INFO | Best epoch: 51 (val loss 0.3261)

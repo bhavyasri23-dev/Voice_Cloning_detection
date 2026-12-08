@@ -1,0 +1,91 @@
+{
+  "random_forest": {
+    "best_params": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "cv_roc_auc": 0.9270408163265305,
+    "val": {
+      "accuracy": 0.8666666666666667,
+      "precision": 0.9230769230769231,
+      "recall": 0.8,
+      "f1": 0.8571428571428571,
+      "roc_auc": 0.9288888888888889,
+      "eer": 0.2333333333333333,
+      "confusion_matrix": [
+        [
+          14,
+          1
+        ],
+        [
+          3,
+          12
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.8,
+      "precision": 0.8461538461538461,
+      "recall": 0.7333333333333333,
+      "f1": 0.7857142857142857,
+      "roc_auc": 0.9466666666666667,
+      "eer": 0.19999999999999998,
+      "confusion_matrix": [
+        [
+          13,
+          2
+        ],
+        [
+          4,
+          11
+        ]
+      ]
+    },
+    "model_path": "E:\\voice_cloning_detection\\voice_clone_detection\\models\\random_forest.joblib"
+  },
+  "svm_rbf": {
+    "best_params": {
+      "clf__C": 10,
+      "clf__gamma": 0.001
+    },
+    "cv_roc_auc": 0.9795918367346939,
+    "val": {
+      "accuracy": 0.8666666666666667,
+      "precision": 0.9230769230769231,
+      "recall": 0.8,
+      "f1": 0.8571428571428571,
+      "roc_auc": 0.9555555555555556,
+      "eer": 0.1333333333333333,
+      "confusion_matrix": [
+        [
+          14,
+          1
+        ],
+        [
+          3,
+          12
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.9666666666666667,
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1": 0.9655172413793104,
+      "roc_auc": 0.9777777777777779,
+      "eer": 0.033333333333333326,
+      "confusion_matrix": [
+        [
+          15,
+          0
+        ],
+        [
+          1,
+          14
+        ]
+      ]
+    },
+    "model_path": "E:\\voice_cloning_detection\\voice_clone_detection\\models\\svm_rbf.joblib"
+  }
+}

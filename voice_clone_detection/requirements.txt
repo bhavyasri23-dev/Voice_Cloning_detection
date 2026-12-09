@@ -1,4 +1,4 @@
-numpy
+﻿numpy
 pandas
 librosa
 soundfile
@@ -6,4 +6,7 @@ scikit-learn
 tqdm
 matplotlib
 joblib
-torch
+torch>=2.11,<2.16
+torchaudio==2.11.1
+speechbrain==1.1.2
+cryptography>=45

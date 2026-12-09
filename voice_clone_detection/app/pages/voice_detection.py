@@ -1,4 +1,4 @@
-"""Audio inference page backed by the original Detector."""
+﻿"""Audio inference page backed by the original Detector."""
 from __future__ import annotations
 
 from typing import Any
@@ -24,7 +24,7 @@ class VoiceDetectionPage:
         return "Not returned"
 
     def render(self) -> None:
-        self.header.render("ANALYSIS WORKSPACE", "AI Voice Detection", "Upload or record audio, listen to it, then run the existing local model pipeline.")
+        self.header.render("ANALYSIS WORKSPACE", "AI Voice Detection", "Upload or record audio to analyze it with the existing local spoof detector.")
         st.markdown('<div class="vg-note">Audio is temporarily written for inference and removed afterward. No training, threshold update, or candidate model is used.</div>', unsafe_allow_html=True)
         recording = self.audio.render()
         if recording and st.button("Detect Voice", type="primary", key="run_voice_detection"):
@@ -33,7 +33,8 @@ class VoiceDetectionPage:
                     result, elapsed = self.detection.predict_bytes(recording.payload, recording.filename)
                 entry = self.history.add_prediction(recording.filename, result, elapsed)
                 st.session_state["voxguard_last_result"] = {"entry": entry, "result": result}
-            except (ValueError, FileNotFoundError) as exc:
+                st.session_state.pop("voxguard_last_combined", None)
+            except (ValueError, FileNotFoundError, RuntimeError) as exc:
                 st.error(f"Audio could not be analyzed: {exc}")
             except Exception as exc:
                 st.error(f"Detector error: {exc}")
@@ -46,7 +47,7 @@ class VoiceDetectionPage:
 
     def _render_result(self, entry: dict[str, Any], result: dict[str, Any]) -> None:
         st.divider()
-        st.subheader("Detector result")
+        st.subheader("AI spoof detector result")
         verdict = str(result.get("verdict", "NO VERDICT RETURNED")).upper()
         if verdict in {"REAL", "FAKE", "UNCERTAIN"}:
             tone = {"REAL": "real", "FAKE": "fake", "UNCERTAIN": "uncertain"}[verdict]
@@ -54,7 +55,7 @@ class VoiceDetectionPage:
         else:
             st.warning(f"Detector did not return a supported verdict: {verdict}")
         self.cards.render([
-            ("CONFIDENCE", self._display_value(result.get("confidence"), "" if result.get("confidence") is None else "%") if result.get("confidence") is None else f"{float(result['confidence']):.1%}", "Detector-provided value"),
+            ("CONFIDENCE", f"{float(result['confidence']):.1%}" if isinstance(result.get("confidence"), (int, float)) else "Not returned", "Detector-provided value"),
             ("AUDIO DURATION", self._display_value(result.get("duration_sec"), " s"), "Detector metadata"),
             ("PROCESSING TIME", f"{entry['processing_sec']:.2f} s", "Measured by this request"),
             ("THRESHOLD", self._display_value(result.get("threshold")), "Unmodified detector setting"),
@@ -66,8 +67,7 @@ class VoiceDetectionPage:
             cols = st.columns(min(4, len(scores)))
             for col, (key, value) in zip(cols, scores.items()):
                 with col:
-                    label = labels.get(key, key.replace("_", " ").title())
-                    st.metric(label, f"{float(value):.4f}" if isinstance(value, (int, float)) else str(value))
+                    col.metric(labels.get(key, key.replace("_", " ").title()), f"{float(value):.4f}" if isinstance(value, (int, float)) else str(value))
         else:
             st.caption("No per-model scores were included in the Detector response.")
         if result.get("models_agree") is False:

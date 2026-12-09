@@ -1,4 +1,4 @@
-"""Project landing page."""
+﻿"""Project landing page."""
 import streamlit as st
 
 from app.components.header import HeaderComponent
@@ -9,33 +9,40 @@ class HomePage:
         self.header = header
 
     @staticmethod
-    def _navigate_to_detection() -> None:
-        st.session_state["selected_page"] = "AI Voice Detection"
+    def _navigate(page: str) -> None:
+        st.session_state["selected_page"] = page
 
     def render(self) -> None:
-        self.header.render("VOICE AUTHENTICITY PLATFORM", "Protect every conversation", "Detection and verification support for voice cloning impersonation attempts.")
+        self.header.render("VOICE AUTHENTICITY PLATFORM", "Protect every conversation", "Separate speaker identity verification from AI-generated voice detection.")
         st.markdown(
             '<section class="vg-hero"><div class="vg-eyebrow">AI VOICE SECURITY</div>'
             '<h2>Trust the voice.<br><span>Verify the signal.</span></h2>'
-            '<p>AI-generated voices can imitate a familiar speaker. VoxGuard analyzes audio with the project’s existing trained detector and presents results for careful human review.</p></section>',
+            '<p>Register a speaker with consent, compare incoming audio with encrypted enrollment embeddings, and separately score synthetic-speech evidence with the original trained detector.</p></section>',
             unsafe_allow_html=True,
         )
-        st.button("Start Detection", type="primary", on_click=self._navigate_to_detection, key="home_start_detection")
+        action_cols = st.columns(3)
+        for col, label, page in zip(
+            action_cols,
+            ("Register Original Voice", "Verify Voice Identity", "Detect AI Voice"),
+            ("Original Voice Registration", "Voice Identity Verification", "AI Voice Detection"),
+        ):
+            with col:
+                st.button(label, type="primary" if page == "Voice Identity Verification" else "secondary", on_click=self._navigate, args=(page,), key=f"home_{page}")
         left, right = st.columns(2)
         with left:
-            st.subheader("The impersonation threat")
-            st.write("A cloned voice may be used in a call or message to make a request seem trustworthy or urgent. Voice similarity alone is not reliable proof of identity.")
+            st.subheader("Speaker identity analysis")
+            st.write("ECAPA-TDNN embeddings produce a cosine similarity score against a registered profile. Until an evaluation set supports a threshold, identity outcomes remain UNCERTAIN.")
         with right:
-            st.subheader("A measured response")
-            st.write("The detector scores audio patterns associated with its training data. Suspicious or uncertain results should lead to independent verification before acting.")
-        st.markdown("#### Project workflow")
+            st.subheader("AI spoof analysis")
+            st.write("The existing SVM, CNN, Random Forest, and ensemble detector reports synthetic-speech evidence independently of speaker identity.")
+        st.markdown("#### Review both signals")
         cols = st.columns(3)
         for col, number, heading, body in zip(
             cols,
             ("01", "02", "03"),
-            ("Analyze audio", "Review evidence", "Verify independently"),
-            ("Upload or record a short sample.", "Inspect the actual prediction and available model scores.", "Use a trusted secondary channel for sensitive requests."),
+            ("Register with consent", "Analyze independently", "Respond with care"),
+            ("Enroll multiple samples; raw voice files are not retained.", "Check identity similarity and AI spoof scores separately.", "An identity mismatch alone does not mean synthetic speech."),
         ):
             with col:
                 st.markdown(f'<div class="vg-step"><span>{number}</span><b>{heading}</b><p>{body}</p></div>', unsafe_allow_html=True)
-        st.info("Research prototype. Detection output is not proof of who is speaking, and response controls are simulations.")
+        st.info("Research prototype. Neither a similarity score nor a spoof verdict proves who is speaking or detects every cloned voice.")

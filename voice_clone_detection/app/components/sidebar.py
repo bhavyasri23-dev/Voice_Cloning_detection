@@ -1,4 +1,4 @@
-"""Shared sidebar navigation component."""
+﻿"""Shared sidebar navigation component."""
 import streamlit as st
 
 from app.config import PAGE_NAMES
@@ -12,7 +12,6 @@ class SidebarComponent:
             selected = st.radio("Navigation", PAGE_NAMES, key="selected_page", label_visibility="collapsed")
             st.divider()
             st.markdown("**SYSTEM STATUS**")
-            st.markdown('<div class="vg-status-line"><i></i> Local detector available</div>', unsafe_allow_html=True)
-            st.caption("FastAPI is not required by this Streamlit interface.")
-            st.caption("Voice labels are model outputs, not identity verification.")
+            st.markdown('<div class="vg-status-line"><i></i> Local spoof detector available</div>', unsafe_allow_html=True)
+            st.caption("Speaker identity scores remain uncalibrated until a suitable evaluation set is available.")
         return selected

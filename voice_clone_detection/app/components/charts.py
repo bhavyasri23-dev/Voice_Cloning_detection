@@ -1,4 +1,4 @@
-"""Plotly charts for real session counts and saved evaluation metrics."""
+﻿"""Plotly charts for persistent history and saved evaluation metrics."""
 from __future__ import annotations
 
 from typing import Any
@@ -15,7 +15,7 @@ class ChartsComponent:
     def render_session_results(self, counts: dict[str, int]) -> None:
         rows = [{"Prediction": label, "Count": count} for label, count in counts.items() if count]
         if not rows:
-            st.info("Session chart will appear after an audio analysis.")
+            st.info("Saved history chart will appear after an audio analysis.")
             return
         fig = px.pie(pd.DataFrame(rows), names="Prediction", values="Count", hole=.62,
                      color="Prediction", color_discrete_map=self.COLORS)

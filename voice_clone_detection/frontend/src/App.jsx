@@ -1,0 +1,26 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
+import AppShell from './components/AppShell'
+import About from './pages/About'
+import Dashboard from './pages/Dashboard'
+import Detection from './pages/Detection'
+import History from './pages/History'
+import Home from './pages/Home'
+import Performance from './pages/Performance'
+import Security from './pages/Security'
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<AppShell />}>
+        <Route index element={<Home />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/detect" element={<Detection />} />
+        <Route path="/security" element={<Security />} />
+        <Route path="/history" element={<History />} />
+        <Route path="/performance" element={<Performance />} />
+        <Route path="/about" element={<About />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  )
+}

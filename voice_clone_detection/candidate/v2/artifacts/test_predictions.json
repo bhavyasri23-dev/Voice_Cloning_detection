@@ -1,0 +1,212 @@
+[
+  {
+    "label": 0,
+    "p_fake": 0.2905902913778098,
+    "novelty_distance": 1.0091572999954224,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.19359961374878804,
+    "novelty_distance": 0.701990008354187,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.2635130573077319,
+    "novelty_distance": 0.8030281662940979,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.29317632431767304,
+    "novelty_distance": 0.6612392067909241,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.3144438016182989,
+    "novelty_distance": 0.7857252955436707,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.29695306384720077,
+    "novelty_distance": 0.9121213555335999,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.4317154938130559,
+    "novelty_distance": 0.9167649149894714,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.35368041180884807,
+    "novelty_distance": 0.803805947303772,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.3900973940201555,
+    "novelty_distance": 0.9302576184272766,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.3345432850065676,
+    "novelty_distance": 0.7666875720024109,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.29225188899101506,
+    "novelty_distance": 0.7853971123695374,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.26153079658584794,
+    "novelty_distance": 0.9244921207427979,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.20355673636684193,
+    "novelty_distance": 0.9782524704933167,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.2749135861907293,
+    "novelty_distance": 0.7670421600341797,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 0,
+    "p_fake": 0.3924420231821112,
+    "novelty_distance": 0.9446536302566528,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.7360433733563811,
+    "novelty_distance": 1.0854400396347046,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.8288880557566476,
+    "novelty_distance": 0.9942870140075684,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.7811426877482313,
+    "novelty_distance": 1.1867221593856812,
+    "out_of_distribution": true,
+    "prediction": "UNCERTAIN"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.7110056915797827,
+    "novelty_distance": 0.7402723431587219,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.5149221558042686,
+    "novelty_distance": 0.7587246298789978,
+    "out_of_distribution": false,
+    "prediction": "REAL"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.7941927376246898,
+    "novelty_distance": 1.2329590320587158,
+    "out_of_distribution": true,
+    "prediction": "UNCERTAIN"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.6151862578284886,
+    "novelty_distance": 1.0776536464691162,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.8198846365891983,
+    "novelty_distance": 0.8327504992485046,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.7287226119066217,
+    "novelty_distance": 0.9476908445358276,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.7172253162320534,
+    "novelty_distance": 0.7676193714141846,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.795944977993228,
+    "novelty_distance": 0.8617587685585022,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.7005226042157452,
+    "novelty_distance": 0.8411253094673157,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.7991048157585914,
+    "novelty_distance": 1.093927264213562,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.8257246973287214,
+    "novelty_distance": 0.9633920192718506,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  },
+  {
+    "label": 1,
+    "p_fake": 0.710648946581856,
+    "novelty_distance": 0.8593270182609558,
+    "out_of_distribution": false,
+    "prediction": "FAKE"
+  }
+]

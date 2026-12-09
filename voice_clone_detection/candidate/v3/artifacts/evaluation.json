@@ -1,0 +1,240 @@
+{
+  "validation_test_separation": "external input below is never used to fit or choose a threshold",
+  "test": {
+    "cnn_cmvn": {
+      "metrics_at_0_5": {
+        "n": 30,
+        "threshold": 0.5,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            12,
+            3
+          ],
+          [
+            4,
+            11
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 12,
+          "false_fake": 3,
+          "false_positive_rate": 0.2,
+          "precision_real": 0.75,
+          "recall_real": 0.8,
+          "f1_real": 0.7741935483870968
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 11,
+          "false_real": 4,
+          "false_negative_rate": 0.26666666666666666,
+          "precision_fake": 0.7857142857142857,
+          "recall_fake": 0.7333333333333333,
+          "f1_fake": 0.7586206896551724
+        },
+        "accuracy": 0.7666666666666667,
+        "macro_f1": 0.7664071190211346,
+        "roc_auc": 0.8444444444444444
+      },
+      "metrics_at_validation_threshold": {
+        "n": 30,
+        "threshold": 0.46988738309775613,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            11,
+            4
+          ],
+          [
+            4,
+            11
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 11,
+          "false_fake": 4,
+          "false_positive_rate": 0.26666666666666666,
+          "precision_real": 0.7333333333333333,
+          "recall_real": 0.7333333333333333,
+          "f1_real": 0.7333333333333333
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 11,
+          "false_real": 4,
+          "false_negative_rate": 0.26666666666666666,
+          "precision_fake": 0.7333333333333333,
+          "recall_fake": 0.7333333333333333,
+          "f1_fake": 0.7333333333333333
+        },
+        "accuracy": 0.7333333333333333,
+        "macro_f1": 0.7333333333333333,
+        "roc_auc": 0.8444444444444444
+      },
+      "validation_threshold": 0.46988738309775613
+    },
+    "svm_cmvn": {
+      "metrics_at_0_5": {
+        "n": 30,
+        "threshold": 0.5,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            13,
+            2
+          ],
+          [
+            2,
+            13
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 13,
+          "false_fake": 2,
+          "false_positive_rate": 0.13333333333333333,
+          "precision_real": 0.8666666666666667,
+          "recall_real": 0.8666666666666667,
+          "f1_real": 0.8666666666666667
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 13,
+          "false_real": 2,
+          "false_negative_rate": 0.13333333333333333,
+          "precision_fake": 0.8666666666666667,
+          "recall_fake": 0.8666666666666667,
+          "f1_fake": 0.8666666666666667
+        },
+        "accuracy": 0.8666666666666667,
+        "macro_f1": 0.8666666666666667,
+        "roc_auc": 0.8844444444444445
+      },
+      "metrics_at_validation_threshold": {
+        "n": 30,
+        "threshold": 0.48192672144503335,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            10,
+            5
+          ],
+          [
+            2,
+            13
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 10,
+          "false_fake": 5,
+          "false_positive_rate": 0.3333333333333333,
+          "precision_real": 0.8333333333333334,
+          "recall_real": 0.6666666666666666,
+          "f1_real": 0.7407407407407407
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 13,
+          "false_real": 2,
+          "false_negative_rate": 0.13333333333333333,
+          "precision_fake": 0.7222222222222222,
+          "recall_fake": 0.8666666666666667,
+          "f1_fake": 0.7878787878787878
+        },
+        "accuracy": 0.7666666666666667,
+        "macro_f1": 0.7643097643097643,
+        "roc_auc": 0.8844444444444445
+      },
+      "validation_threshold": 0.48192672144503335
+    },
+    "ensemble_cmvn": {
+      "metrics_at_0_5": {
+        "n": 30,
+        "threshold": 0.5,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            12,
+            3
+          ],
+          [
+            2,
+            13
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 12,
+          "false_fake": 3,
+          "false_positive_rate": 0.2,
+          "precision_real": 0.8571428571428571,
+          "recall_real": 0.8,
+          "f1_real": 0.8275862068965517
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 13,
+          "false_real": 2,
+          "false_negative_rate": 0.13333333333333333,
+          "precision_fake": 0.8125,
+          "recall_fake": 0.8666666666666667,
+          "f1_fake": 0.8387096774193549
+        },
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.8331479421579533,
+        "roc_auc": 0.9066666666666666
+      },
+      "metrics_at_validation_threshold": {
+        "n": 30,
+        "threshold": 0.5120080624585357,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            12,
+            3
+          ],
+          [
+            2,
+            13
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 12,
+          "false_fake": 3,
+          "false_positive_rate": 0.2,
+          "precision_real": 0.8571428571428571,
+          "recall_real": 0.8,
+          "f1_real": 0.8275862068965517
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 13,
+          "false_real": 2,
+          "false_negative_rate": 0.13333333333333333,
+          "precision_fake": 0.8125,
+          "recall_fake": 0.8666666666666667,
+          "f1_fake": 0.8387096774193549
+        },
+        "accuracy": 0.8333333333333334,
+        "macro_f1": 0.8331479421579533,
+        "roc_auc": 0.9066666666666666
+      },
+      "validation_threshold": 0.5120080624585357
+    }
+  },
+  "external_genuine": {
+    "path": "C:\\Users\\Ch Bhavya sri\\Downloads\\my-recording.wav",
+    "known_label": "REAL (user-provided)",
+    "p_fake_cnn": 0.447905039873141,
+    "p_fake_svm": 0.1549077620087792,
+    "p_fake_ensemble": 0.3014064009409601,
+    "raw_0_5_classification": "REAL",
+    "novelty_distance": 1.4838242530822754,
+    "unchanged_novelty_cutoff": 1.1326435804367065,
+    "out_of_distribution": true,
+    "conformal_labels": [
+      "REAL"
+    ],
+    "operational_verdict": "UNCERTAIN",
+    "use": "external evaluation only; not used in training, calibration, or threshold selection"
+  }
+}

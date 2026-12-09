@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="VoxGuard voice cloning impersonation detection project interface.">
+  <title>VoxGuard — Voice Security</title>
+  <style>.scrim{position:fixed;z-index:35;inset:0;background:#02081094;backdrop-filter:blur(2px)}.scrim[hidden]{display:none}</style>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app-frame">
+    <div id="scrim" class="scrim" hidden></div>
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="VoxGuard home"><span class="brand-mark">⌁</span><span class="brand-text"><b>vox<span>guard</span></b><small>VOICE SECURITY</small></span></a>
+      <div class="workspace"><span class="workspace-mark">◇</span><span><b>Research workspace</b><small>Final-year project</small></span><i></i></div>
+      <nav class="nav-groups">
+        <div class="nav-group"><small>OVERVIEW</small><a href="#home" data-route="home"><span class="nav-icon">⌂</span><span>Home</span></a><a href="#dashboard" data-route="dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></a></div>
+        <div class="nav-group"><small>DETECTION</small><a href="#detect" data-route="detect"><span class="nav-icon">≋</span><span>AI voice detection</span><em>LOCAL</em></a><a href="#security" data-route="security"><span class="nav-icon">⬡</span><span>Security analysis</span></a><a href="#history" data-route="history"><span class="nav-icon">◷</span><span>Detection history</span></a></div>
+        <div class="nav-group"><small>SYSTEM</small><a href="#performance" data-route="performance"><span class="nav-icon">⌁</span><span>Model performance</span></a><a href="#about" data-route="about"><span class="nav-icon">ⓘ</span><span>About project</span></a></div>
+      </nav>
+      <div class="sidebar-bottom"><div class="connection"><i></i><span><b>Backend disconnected</b><small>Static demo environment</small></span></div><div class="sidebar-user"><span>VG</span><div><b>Project workspace</b><small>Local prototype</small></div><span class="user-more">···</span></div></div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar">
+        <div class="top-left"><button id="menu-toggle" class="menu-toggle" aria-label="Open navigation">☰</button><div class="crumb"><span>Workspace</span><i>/</i><b id="page-crumb">Home</b></div></div>
+        <div class="top-actions"><span class="api-pill"><i></i> Backend disconnected</span><button class="icon-button" aria-label="Notifications">♧<i></i></button><span class="top-divider"></span><span class="avatar">VG</span><span class="user-label">Researcher</span></div>
+      </header>
+      <main id="view" class="content" tabindex="-1"></main>
+      <footer class="footer"><span>VoxGuard <i>•</i> B.Tech final-year project</span><span><i></i> Static demo · no live analysis</span></footer>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,474 @@
+{
+  "original_reference": {
+    "n_test": 30,
+    "models_at_0_5": {
+      "svm_rbf": {
+        "accuracy": 0.9,
+        "precision": 0.875,
+        "recall": 0.9333333333333333,
+        "f1": 0.9032258064516129,
+        "roc_auc": 0.9777777777777779,
+        "eer": 0.033333333333333326,
+        "confusion_matrix": [
+          [
+            13,
+            2
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        "far": 0.06666666666666667,
+        "frr": 0.13333333333333333,
+        "threshold": 0.5
+      },
+      "cnn": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "eer": 0.0,
+        "confusion_matrix": [
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ],
+        "far": 0.0,
+        "frr": 0.0,
+        "threshold": 0.5
+      },
+      "ensemble": {
+        "accuracy": 0.9666666666666667,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104,
+        "roc_auc": 1.0,
+        "eer": 0.0,
+        "confusion_matrix": [
+          [
+            15,
+            0
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        "far": 0.06666666666666667,
+        "frr": 0.0,
+        "threshold": 0.5
+      }
+    }
+  },
+  "candidate": {
+    "original_pipeline": {
+      "metrics_at_0_5": {
+        "n": 30,
+        "threshold": 0.5,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 15,
+          "false_fake": 0,
+          "false_positive_rate": 0.0,
+          "precision_real": 1.0,
+          "recall_real": 1.0,
+          "f1_real": 1.0
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 15,
+          "false_real": 0,
+          "false_negative_rate": 0.0,
+          "precision_fake": 1.0,
+          "recall_fake": 1.0,
+          "f1_fake": 1.0
+        },
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0
+      },
+      "metrics_at_validation_threshold": {
+        "n": 30,
+        "threshold": 0.5068637577073309,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 15,
+          "false_fake": 0,
+          "false_positive_rate": 0.0,
+          "precision_real": 1.0,
+          "recall_real": 1.0,
+          "f1_real": 1.0
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 15,
+          "false_real": 0,
+          "false_negative_rate": 0.0,
+          "precision_fake": 1.0,
+          "recall_fake": 1.0,
+          "f1_fake": 1.0
+        },
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0
+      },
+      "fixed_validation_threshold": 0.5068637577073309
+    },
+    "mild_channel_aug": {
+      "metrics_at_0_5": {
+        "n": 30,
+        "threshold": 0.5,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 15,
+          "false_fake": 0,
+          "false_positive_rate": 0.0,
+          "precision_real": 1.0,
+          "recall_real": 1.0,
+          "f1_real": 1.0
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 15,
+          "false_real": 0,
+          "false_negative_rate": 0.0,
+          "precision_fake": 1.0,
+          "recall_fake": 1.0,
+          "f1_fake": 1.0
+        },
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0
+      },
+      "metrics_at_validation_threshold": {
+        "n": 30,
+        "threshold": 0.5497567907268207,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            15,
+            0
+          ],
+          [
+            2,
+            13
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 15,
+          "false_fake": 0,
+          "false_positive_rate": 0.0,
+          "precision_real": 0.8823529411764706,
+          "recall_real": 1.0,
+          "f1_real": 0.9375
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 13,
+          "false_real": 2,
+          "false_negative_rate": 0.13333333333333333,
+          "precision_fake": 1.0,
+          "recall_fake": 0.8666666666666667,
+          "f1_fake": 0.9285714285714286
+        },
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.9330357142857143,
+        "roc_auc": 1.0
+      },
+      "fixed_validation_threshold": 0.5497567907268207
+    },
+    "svm": {
+      "metrics_at_0_5": {
+        "n": 30,
+        "threshold": 0.5,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            14,
+            1
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 14,
+          "false_fake": 1,
+          "false_positive_rate": 0.06666666666666667,
+          "precision_real": 0.9333333333333333,
+          "recall_real": 0.9333333333333333,
+          "f1_real": 0.9333333333333333
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 14,
+          "false_real": 1,
+          "false_negative_rate": 0.06666666666666667,
+          "precision_fake": 0.9333333333333333,
+          "recall_fake": 0.9333333333333333,
+          "f1_fake": 0.9333333333333333
+        },
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.9333333333333333,
+        "roc_auc": 0.9777777777777779
+      },
+      "metrics_at_validation_threshold": {
+        "n": 30,
+        "threshold": 0.43586025549203256,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            13,
+            2
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 13,
+          "false_fake": 2,
+          "false_positive_rate": 0.13333333333333333,
+          "precision_real": 0.9285714285714286,
+          "recall_real": 0.8666666666666667,
+          "f1_real": 0.896551724137931
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 14,
+          "false_real": 1,
+          "false_negative_rate": 0.06666666666666667,
+          "precision_fake": 0.875,
+          "recall_fake": 0.9333333333333333,
+          "f1_fake": 0.9032258064516129
+        },
+        "accuracy": 0.9,
+        "macro_f1": 0.899888765294772,
+        "roc_auc": 0.9777777777777779
+      },
+      "fixed_validation_threshold": 0.43586025549203256
+    },
+    "ensemble_original_cnn": {
+      "metrics_at_0_5": {
+        "n": 30,
+        "threshold": 0.5,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            15,
+            0
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 15,
+          "false_fake": 0,
+          "false_positive_rate": 0.0,
+          "precision_real": 0.9375,
+          "recall_real": 1.0,
+          "f1_real": 0.967741935483871
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 14,
+          "false_real": 1,
+          "false_negative_rate": 0.06666666666666667,
+          "precision_fake": 1.0,
+          "recall_fake": 0.9333333333333333,
+          "f1_fake": 0.9655172413793104
+        },
+        "accuracy": 0.9666666666666667,
+        "macro_f1": 0.9666295884315907,
+        "roc_auc": 1.0
+      },
+      "metrics_at_validation_threshold": {
+        "n": 30,
+        "threshold": 0.4859846503759708,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            15,
+            0
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 15,
+          "false_fake": 0,
+          "false_positive_rate": 0.0,
+          "precision_real": 0.9375,
+          "recall_real": 1.0,
+          "f1_real": 0.967741935483871
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 14,
+          "false_real": 1,
+          "false_negative_rate": 0.06666666666666667,
+          "precision_fake": 1.0,
+          "recall_fake": 0.9333333333333333,
+          "f1_fake": 0.9655172413793104
+        },
+        "accuracy": 0.9666666666666667,
+        "macro_f1": 0.9666295884315907,
+        "roc_auc": 1.0
+      },
+      "fixed_validation_threshold": 0.4859846503759708
+    },
+    "ensemble_mild_aug": {
+      "metrics_at_0_5": {
+        "n": 30,
+        "threshold": 0.5,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 15,
+          "false_fake": 0,
+          "false_positive_rate": 0.0,
+          "precision_real": 1.0,
+          "recall_real": 1.0,
+          "f1_real": 1.0
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 15,
+          "false_real": 0,
+          "false_negative_rate": 0.0,
+          "precision_fake": 1.0,
+          "recall_fake": 1.0,
+          "f1_fake": 1.0
+        },
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0
+      },
+      "metrics_at_validation_threshold": {
+        "n": 30,
+        "threshold": 0.5271890591526112,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            15,
+            0
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        "true_real": {
+          "n": 15,
+          "correct_real": 15,
+          "false_fake": 0,
+          "false_positive_rate": 0.0,
+          "precision_real": 0.9375,
+          "recall_real": 1.0,
+          "f1_real": 0.967741935483871
+        },
+        "true_fake": {
+          "n": 15,
+          "correct_fake": 14,
+          "false_real": 1,
+          "false_negative_rate": 0.06666666666666667,
+          "precision_fake": 1.0,
+          "recall_fake": 0.9333333333333333,
+          "f1_fake": 0.9655172413793104
+        },
+        "accuracy": 0.9666666666666667,
+        "macro_f1": 0.9666295884315907,
+        "roc_auc": 1.0
+      },
+      "fixed_validation_threshold": 0.5271890591526112
+    },
+    "ensemble_mild_aug_selective": {
+      "n_uncertain": 2,
+      "coverage": 0.9333333333333333,
+      "resolved_metrics": {
+        "n_resolved": 28,
+        "coverage": 0.9333333333333333,
+        "confusion_matrix_rows_true_real_fake_columns_predicted_real_fake": [
+          [
+            15,
+            0
+          ],
+          [
+            1,
+            12
+          ]
+        ],
+        "accuracy": 0.9642857142857143,
+        "macro_f1": 0.9638709677419355,
+        "true_real": {
+          "n": 15,
+          "false_fake": 0,
+          "false_positive_rate": 0.0,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871
+        },
+        "true_fake": {
+          "n": 13,
+          "false_real": 1,
+          "false_negative_rate": 0.07692307692307693,
+          "precision": 1.0,
+          "recall": 0.9230769230769231,
+          "f1": 0.96
+        }
+      },
+      "uncertain_due_to_ood": 2
+    }
+  }
+}

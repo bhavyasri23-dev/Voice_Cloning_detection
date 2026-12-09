@@ -22,8 +22,11 @@ class SpeakerRegistrationService:
         if len(samples) < self.MIN_SAMPLES:
             raise ValueError(f"Provide at least {self.MIN_SAMPLES} voice samples for registration.")
         vectors: list[np.ndarray] = []
-        for filename, payload in samples:
-            vectors.append(self.embedding_service.extract_embedding(payload, filename))
+        for index, (filename, payload) in enumerate(samples, start=1):
+            try:
+                vectors.append(self.embedding_service.extract_embedding(payload, filename))
+            except Exception as exc:
+                raise ValueError(f"Sample {index} ({filename}) was not accepted: {exc}") from exc
         return self.store.create_profile(
             display_name=display_name,
             embeddings=vectors,

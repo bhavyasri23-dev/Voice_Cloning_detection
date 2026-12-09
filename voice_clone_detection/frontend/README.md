@@ -1,49 +1,52 @@
 # VoxGuard frontend
 
-Standalone React + Vite frontend for the voice cloning impersonation detection
-project. It is intentionally separate from the existing `web/` test page and
-Python backend.
+React + Vite interface connected to the project's FastAPI detector and encrypted speaker-profile services.
 
-## Install and run
+## Run the connected app on Windows
 
-Use Node.js 20.19+ or 22.12+ with npm, then run from this `frontend` directory. These are the current Vite requirements: [Vite getting started](https://vite.dev/guide/).
+Stop any older Streamlit or API process first. In a new PowerShell window opened at the project root, load the existing user-level encryption key and start FastAPI with the isolated Python 3.12 runtime:
 
 ```powershell
+$env:VOXGUARD_EMBEDDING_KEY = [Environment]::GetEnvironmentVariable('VOXGUARD_EMBEDDING_KEY', 'User')
+& "$env:LOCALAPPDATA\VoxGuard\speaker-check-x64\Scripts\python.exe" -m pip install -r streamlit_requirements.txt
+& "$env:LOCALAPPDATA\VoxGuard\speaker-check-x64\Scripts\python.exe" -m uvicorn api:app --reload --host 127.0.0.1 --port 8000
+```
+
+Run the install line once after updating dependencies. It requires access to the configured Python package index.
+
+In another PowerShell window:
+
+```powershell
+cd frontend
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally `http://127.0.0.1:5173`). To make a
-production bundle:
+Open the local URL printed by Vite (normally `http://127.0.0.1:5173`). Vite forwards `/api` requests to FastAPI on port 8000. The API and Streamlit application use the same project database and must use the same existing encryption key to read enrolled profiles.
+
+If you use the Streamlit interface directly, its recovery command is:
+
+```powershell
+$env:VOXGUARD_EMBEDDING_KEY = [Environment]::GetEnvironmentVariable('VOXGUARD_EMBEDDING_KEY', 'User')
+& "$env:LOCALAPPDATA\VoxGuard\speaker-check-x64\Scripts\python.exe" -m streamlit run streamlit_app.py
+```
+
+## Connected pages
+
+- `/dashboard`: counts and recent analysis records from persistent history, plus API and encryption status.
+- `/detect`: uploads or records audio and calls the existing RF, calibrated SVM, and CNN detector through `POST /api/detect`.
+- `/register`: creates encrypted profiles from at least two consented WAV, FLAC, or OGG samples; lists and deletes saved profiles.
+- `/verify`: compares an incoming voice with an enrolled profile, runs synthetic-speech detection, combines the evidence, and displays the resulting security guidance.
+- `/history`: loads persistent records from `GET /api/history` and exports the current filtered rows as CSV.
+- `/security`: response actions are an illustrative UI simulation and do not change real calls, accounts, or access controls.
+
+Speaker similarity is not a probability, and identity outcomes remain `UNCERTAIN` until a verification threshold is validated. Do not interpret a `REAL` spoof-detection result as proof of identity.
+
+## Production bundle
 
 ```powershell
 npm run build
 npm run preview
 ```
 
-## Page checks
-
-- `/` Home: follow the detection and project links; review the threat and workflow sections.
-- `/dashboard`: confirm summary cards and activity chart are visibly marked demo data; use New analysis.
-- `/detect`: upload an audio file, play it back, record a short clip (grant microphone permission), remove it, and press Detect voice. Until the API is enabled, the page must show a disconnected-backend message rather than a verdict.
-- `/security`: choose each response action and press Simulate. The confirmation should say that no real security action ran.
-- `/history`: search demo filenames, filter REAL/FAKE/UNCERTAIN, paginate, and clear filters.
-- `/performance`: confirm metrics and matrix cells remain blank with an explanation until validated backend metrics exist.
-- `/about`: review project objectives, detection/prevention layers, and the technology stack.
-
-## Future API connection
-
-`src/services/api.js` contains Axios placeholders for `POST /api/detect`,
-`POST /api/security/analyze`, `GET /api/history`, and `GET /api/model/metrics`.
-The current Python API exposes different routes, so this frontend does not
-connect to it or claim to return live detection results. Only after those
-matching routes are implemented should `.env` be configured, for example:
-
-```text
-VITE_API_BASE_URL=http://127.0.0.1:8000
-VITE_API_ENABLED=true
-```
-
-Restart Vite after changing environment variables. The security actions remain
-UI simulations until a real, reviewed enforcement workflow is separately
-implemented.
+Set `VITE_API_BASE_URL` to the deployed FastAPI origin when hosting the frontend separately. Restrict FastAPI CORS origins before deployment; the API currently allows all origins for local development.

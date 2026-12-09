@@ -79,7 +79,15 @@ class HistoryService:
         }
         persisted = self.store.add_history(entry)
         entry["record_id"] = persisted["record_id"]
-        st.session_state.setdefault(self.SESSION_KEY, []).append(entry)
+        # The same service is used by FastAPI, where Streamlit has no active
+        # script session. Persist first; mirror into session state only in UI runs.
+        try:
+            from streamlit.runtime.scriptrunner import get_script_run_ctx
+
+            if get_script_run_ctx(suppress_warning=True) is not None:
+                st.session_state.setdefault(self.SESSION_KEY, []).append(entry)
+        except Exception:
+            pass
         return entry
 
     def clear(self) -> None:

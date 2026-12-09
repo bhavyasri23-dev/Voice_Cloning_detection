@@ -4,7 +4,7 @@ import {
   Mic, MicOff, Play, ShieldQuestion, Sparkles, Upload, X,
 } from 'lucide-react'
 import { DemoNotice, EmptyState, PageHeading, Panel, StatusBadge } from '../components/UI'
-import { detectAudio } from '../services/api'
+import { detectAudio, getApiHealth } from '../services/api'
 
 const ACCEPTED = '.wav,.flac,.mp3,.ogg,.m4a'
 
@@ -73,6 +73,7 @@ export default function Detection() {
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
   const [audioUrl, setAudioUrl] = useState('')
+  const [apiStatus, setApiStatus] = useState(null)
   const inputRef = useRef(null)
   const recorderRef = useRef(null)
   const streamRef = useRef(null)
@@ -84,6 +85,8 @@ export default function Detection() {
     streamRef.current?.getTracks().forEach(track => track.stop())
     if (audioUrl) URL.revokeObjectURL(audioUrl)
   }, [audioUrl])
+
+  useEffect(() => { getApiHealth().then(setApiStatus).catch(() => setApiStatus(null)) }, [])
 
   function chooseFile(next) {
     if (!next) return
@@ -136,8 +139,8 @@ export default function Detection() {
   }
 
   return <div>
-    <PageHeading eyebrow="AUDIO INSPECTION" title="AI voice detection" description="Upload or record a clip to prepare an analysis request." />
-    <DemoNotice>Backend is not connected. Selecting audio and recording work locally; Detect Voice will not produce a prediction until API integration.</DemoNotice>
+    <PageHeading eyebrow="AUDIO INSPECTION" title="AI voice detection" description="Upload or record a clip for analysis by the existing RF, calibrated SVM, and CNN detector ensemble." />
+    {!apiStatus && <DemoNotice>VoxGuard API is unavailable. Start FastAPI on port 8000 to run detection; this page will not report a result until the backend responds.</DemoNotice>}
     <div className="detection-layout">
       <div className="detection-main-column">
         <Panel title="Audio input" subtitle="Select a recording or capture speech from your microphone" className="input-panel">
@@ -164,11 +167,11 @@ export default function Detection() {
       </div>
       <div className="detection-side-column">
         <Panel title="Analysis pipeline" subtitle="System status">
-          <div className="pipeline-list"><div className="pipeline-item"><span className="pipeline-step pipeline-muted"><Upload size={15} /></span><div><b>Audio input</b><small>{file ? 'File ready in browser' : 'Waiting for audio'}</small></div><span className="pipeline-state">{file ? <Check size={15} /> : '—'}</span></div><div className="pipeline-line" /><div className="pipeline-item"><span className="pipeline-step"><Sparkles size={15} /></span><div><b>Model inference</b><small>Backend endpoint unavailable</small></div><span className="pipeline-state text-amber">OFF</span></div><div className="pipeline-line" /><div className="pipeline-item"><span className="pipeline-step"><ShieldQuestion size={15} /></span><div><b>Risk response</b><small>Awaiting model result</small></div><span className="pipeline-state">—</span></div></div>
+          <div className="pipeline-list"><div className="pipeline-item"><span className="pipeline-step pipeline-muted"><Upload size={15} /></span><div><b>Audio input</b><small>{file ? 'File ready in browser' : 'Waiting for audio'}</small></div><span className="pipeline-state">{file ? <Check size={15} /> : '—'}</span></div><div className="pipeline-line" /><div className="pipeline-item"><span className="pipeline-step"><Sparkles size={15} /></span><div><b>Model inference</b><small>{apiStatus ? 'FastAPI detector ready' : 'API endpoint unavailable'}</small></div><span className={`pipeline-state ${apiStatus ? '' : 'text-amber'}`}>{apiStatus ? 'ON' : 'OFF'}</span></div><div className="pipeline-line" /><div className="pipeline-item"><span className="pipeline-step"><ShieldQuestion size={15} /></span><div><b>Risk response</b><small>{result ? 'Risk signal returned' : 'Awaiting model result'}</small></div><span className="pipeline-state">{result ? 'READY' : '—'}</span></div></div>
         </Panel>
         <Panel title="Analysis details" subtitle="Live metadata is not connected.">
-          <div className="detail-list"><div><span>Processing time</span><b>—</b></div><div><span>Model version</span><b>—</b></div><div><span>Audio duration</span><b>Preview only</b></div><div><span>API status</span><b className="text-amber">Disconnected</b></div></div>
-          <div className="privacy-note"><Clock3 size={15} /><span>Do not treat this page as an active security screening tool until the backend is connected and validated.</span></div>
+          <div className="detail-list"><div><span>Processing time</span><b>{result?.processing_time_ms ? `${result.processing_time_ms} ms` : '—'}</b></div><div><span>Model version</span><b>{result?.model_version || 'RF + SVM + CNN'}</b></div><div><span>Audio duration</span><b>{result?.duration_sec ? `${result.duration_sec.toFixed(1)} sec` : 'Preview only'}</b></div><div><span>API status</span><b className={apiStatus ? '' : 'text-amber'}>{apiStatus ? 'Connected' : 'Disconnected'}</b></div></div>
+          <div className="privacy-note"><Clock3 size={15} /><span>Use the result as one signal. Verify high-impact requests independently.</span></div>
         </Panel>
       </div>
     </div>

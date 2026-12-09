@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {
-  Activity, AudioLines, ChevronLeft, CircleHelp, Gauge, History,
-  Home, Info, LayoutDashboard, Shield, ShieldCheck, Waves, X,
+  Activity, AudioLines, ChevronLeft, CircleHelp, Fingerprint, Gauge, History,
+  Home, Info, LayoutDashboard, Shield, ShieldCheck, UserRoundPlus, Waves, X,
 } from 'lucide-react'
+import { getApiHealth } from '../services/api'
 
 const nav = [
   { label: 'Overview', items: [
@@ -12,6 +13,8 @@ const nav = [
   ] },
   { label: 'Detection', items: [
     { to: '/detect', label: 'AI voice detection', icon: AudioLines, pill: 'LIVE' },
+    { to: '/register', label: 'Register speaker', icon: UserRoundPlus },
+    { to: '/verify', label: 'Verify speaker', icon: Fingerprint },
     { to: '/security', label: 'Security analysis', icon: Shield },
     { to: '/history', label: 'Detection history', icon: History },
   ] },
@@ -24,6 +27,8 @@ const nav = [
 export default function Sidebar({ open, onClose }) {
   const location = useLocation()
   const [collapsed, setCollapsed] = useState(false)
+  const [apiReady, setApiReady] = useState(false)
+  useEffect(() => { getApiHealth().then(data => setApiReady(data.status === 'ok')).catch(() => setApiReady(false)) }, [])
   const active = nav.flatMap(group => group.items).find(item =>
     item.end ? location.pathname === item.to : location.pathname.startsWith(item.to) && item.to !== '/')
 
@@ -67,7 +72,7 @@ export default function Sidebar({ open, onClose }) {
         </nav>
 
         {!collapsed && <div className="sidebar-bottom">
-          <div className="sidebar-status"><span className="status-pulse" /><span><b>API disconnected</b><small>Demo environment</small></span><Info size={14} /></div>
+          <div className="sidebar-status"><span className="status-pulse" /><span><b>{apiReady ? 'API connected' : 'API disconnected'}</b><small>{apiReady ? 'VoxGuard backend ready' : 'Start FastAPI on port 8000'}</small></span><Info size={14} /></div>
           <div className="sidebar-footer"><span className="avatar avatar-small">VG</span><div><b>Project workspace</b><small>Local prototype</small></div><Gauge size={16} /></div>
         </div>}
       </aside>

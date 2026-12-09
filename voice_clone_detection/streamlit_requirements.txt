@@ -12,3 +12,6 @@ torch>=2.11,<2.16
 torchaudio==2.11.1
 speechbrain==1.1.2
 cryptography>=45
+fastapi
+uvicorn[standard]
+python-multipart

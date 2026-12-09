@@ -65,6 +65,13 @@ class BiometricStore:
     def encryption_ready(self) -> bool:
         return self._cipher is not None
 
+    def encryption_issue(self) -> str | None:
+        if AESGCM is None:
+            return "cryptography is not installed in this Python environment."
+        if self._cipher is None:
+            return f"{self.KEY_ENV} was not available when Streamlit started."
+        return None
+
     def _require_cipher(self):
         if self._cipher is None:
             if AESGCM is None:
@@ -263,5 +270,6 @@ class BiometricStore:
         with self._session() as connection:
             rows = connection.execute("SELECT ciphertext FROM speaker_embeddings WHERE profile_id = ?", (profile_id,)).fetchall()
         return [bytes(row["ciphertext"]) for row in rows]
+
 
 

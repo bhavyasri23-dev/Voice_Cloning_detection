@@ -27,17 +27,14 @@ class OriginalVoiceRegistrationPage:
 
         store = self.registration.store
         if not store.encryption_ready():
-            st.error(
-                "Registration is currently disabled because embedding encryption is not ready. "
-                "Install the speaker requirements, set VOXGUARD_EMBEDDING_KEY, then restart Streamlit."
-            )
+            st.error(f"Registration is disabled: {store.encryption_issue()}")
+            st.caption("Stop the current Streamlit process. This project already has a user-level encryption key; load it into a new PowerShell process and use the isolated Python 3.12 runtime:")
             st.code(
-                "python -c \"from app.services.biometric_store import BiometricStore; print(BiometricStore.generate_key())\"\n"
-                "$env:VOXGUARD_EMBEDDING_KEY = '<generated-key>'\n"
-                "python -m streamlit run streamlit_app.py",
+                r'''$env:VOXGUARD_EMBEDDING_KEY = [Environment]::GetEnvironmentVariable('VOXGUARD_EMBEDDING_KEY', 'User')
+& "$env:LOCALAPPDATA\VoxGuard\speaker-check-x64\Scripts\python.exe" -m streamlit run streamlit_app.py''',
                 language="powershell",
             )
-            st.caption("The key must stay outside the project and database. A running Streamlit process must be restarted after configuring it.")
+            st.caption("Do not generate a new key for an existing database. The key must stay outside the project and database.")
 
         st.subheader("Register a speaker")
         upload_version = st.session_state.setdefault(self.UPLOAD_COUNTER_KEY, 0)
@@ -133,3 +130,4 @@ class OriginalVoiceRegistrationPage:
             if cancel.button("Cancel deletion", key="cancel_profile_delete"):
                 st.session_state.pop("voxguard_pending_profile_delete", None)
                 st.rerun()
+

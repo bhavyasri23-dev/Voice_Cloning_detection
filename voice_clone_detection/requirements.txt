@@ -13,3 +13,4 @@ cryptography>=45
 fastapi
 uvicorn[standard]
 python-multipart
+plotly
